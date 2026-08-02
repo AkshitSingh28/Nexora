@@ -1,0 +1,459 @@
+/* ===========================================================================
+   Nexora — shared interactive styles for public (logged-out) pages.
+   Builds on nexora-public.css variables (--brand-blue, --bg-card, etc).
+   Phase 0–2: scroll-reveal, count-up stats, hero search, soft-lock overlay.
+   =========================================================================== */
+
+/* --- Scroll reveal ------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Mobile: show content immediately, no transform/opacity reveal. The scroll
+   reveal is low value on phones and each animating element is briefly promoted
+   to its own GPU layer; skipping it removes a class of mobile compositing
+   artifacts (static/noise) and improves scroll performance. */
+@media (max-width: 640px) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* --- Live stats band ----------------------------------------------------- */
+.stats-band {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 64px auto 0;
+  max-width: 920px;
+}
+.stat-cell {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  text-align: center;
+  transition: border-color var(--transition), transform var(--transition);
+}
+.stat-cell:hover {
+  border-color: var(--brand-blue);
+  transform: translateY(-3px);
+}
+.stat-num {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-pure);
+  font-variant-numeric: tabular-nums;
+}
+.stat-num .suffix {
+  color: var(--brand-blue);
+}
+.stat-label {
+  margin-top: 8px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+@media (max-width: 720px) {
+  .stats-band {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stat-num {
+    font-size: 30px;
+  }
+}
+
+/* Inline live counter (e.g. in hero copy) */
+.live-count {
+  color: var(--brand-blue);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Hero search type-ahead --------------------------------------------- */
+.search-typeahead {
+  position: relative;
+}
+.search-results {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  text-align: left;
+  display: none;
+}
+.search-results.open {
+  display: block;
+}
+.search-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-light);
+  transition: background var(--transition);
+}
+.search-result:last-child {
+  border-bottom: none;
+}
+.search-result:hover {
+  background: var(--bg-card-hover);
+}
+.search-result-title {
+  font-weight: 600;
+  color: var(--text-pure);
+  font-size: 15px;
+}
+.search-result-tag {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+  white-space: nowrap;
+}
+.search-result-empty {
+  padding: 18px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.search-result-cta {
+  padding: 14px 18px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--brand-blue);
+  background: var(--brand-blue-soft);
+  cursor: pointer;
+}
+
+/* --- Soft lock (teaser) -------------------------------------------------- */
+.locked-stack {
+  position: relative;
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+.locked-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  filter: blur(7px);
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lock-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 32px;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 6, 6, 0) 0%,
+    rgba(6, 6, 6, 0.72) 38%,
+    rgba(6, 6, 6, 0.92) 100%
+  );
+  border-radius: var(--radius-lg);
+}
+.lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+  background: var(--brand-blue-soft);
+  border: 1px solid var(--brand-blue-glow);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+}
+.lock-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-pure);
+  max-width: 460px;
+}
+.lock-sub {
+  color: var(--text-muted);
+  max-width: 420px;
+  font-size: 15px;
+}
+.lock-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+/* --- "Recently added" horizontal strip (category pages) ------------------ */
+.recent-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 4px 4px 18px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.recent-track::-webkit-scrollbar {
+  height: 8px;
+}
+.recent-track::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
+}
+.recent-card {
+  flex: 0 0 300px;
+  scroll-snap-align: start;
+}
+
+/* --- Category page empty / curating state -------------------------------- */
+.cat-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 56px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.cat-empty-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-pure);
+}
+.cat-empty-sub {
+  color: var(--text-muted);
+  max-width: 460px;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+/* --- Accordion (FAQ, safety cards) -------------------------------------- */
+.acc-head {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.acc-item .acc-head {
+  margin-bottom: 0;
+}
+.acc-chevron {
+  color: var(--text-muted);
+  flex: none;
+  transition: transform 0.3s ease, color 0.3s ease;
+  display: inline-flex;
+}
+.acc-item.open .acc-chevron {
+  transform: rotate(180deg);
+  color: var(--brand-blue);
+}
+.acc-item .acc-body {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.32s ease, opacity 0.32s ease, margin-top 0.32s ease;
+}
+.acc-item.open .acc-body {
+  max-height: 700px;
+  opacity: 1;
+  margin-top: 12px;
+}
+.acc-search-wrap {
+  margin: 8px 0 8px;
+}
+.acc-search-wrap .search-input {
+  width: 100%;
+}
+
+/* Standalone accordion cards (e.g. Trust & Safety) */
+.safety-card {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  margin-bottom: 14px;
+  background: var(--bg-card);
+  transition: border-color var(--transition);
+}
+.safety-card.open {
+  border-color: var(--brand-blue);
+}
+.safety-card .acc-head {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-pure);
+}
+.safety-card .acc-head-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.safety-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue);
+  flex: none;
+}
+.safety-card .acc-body {
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* --- Tabs / stepper ------------------------------------------------------ */
+.tab-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.tab-panel {
+  display: none;
+}
+.tab-panel.active {
+  display: block;
+  animation: fadeUp 0.35s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Stepper: numbered steps that double as tab buttons */
+.stepper {
+  display: flex;
+  gap: 0;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.step-btn {
+  flex: 1 1 0;
+  min-width: 150px;
+  background: transparent;
+  border: none;
+  border-top: 3px solid var(--border-light);
+  padding: 18px 16px 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: border-color var(--transition), color var(--transition);
+}
+.step-btn.active {
+  border-top-color: var(--brand-blue);
+  color: var(--text-pure);
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.step-btn.active .step-num {
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: #fff;
+}
+.step-title {
+  font-weight: 700;
+  font-size: 15px;
+  display: block;
+}
+
+/* --- Mini Kanban demo (How it works) ------------------------------------ */
+.kanban-demo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 8px;
+}
+.kanban-col {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  min-height: 150px;
+}
+.kanban-col h4 {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.kanban-card {
+  background: var(--bg-card-hover);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text-pure);
+  margin-bottom: 10px;
+}
+.kanban-card.moving {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 2px var(--brand-blue-soft);
+  animation: kanbanPop 0.5s ease;
+}
+@keyframes kanbanPop {
+  0% { transform: scale(0.92); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@media (max-width: 640px) {
+  .kanban-demo { grid-template-columns: 1fr; }
+  .stepper { flex-direction: column; }
+}
+
+/* --- Countdown chip (reserved for future deadline data) ------------------ */
+.countdown-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffae57;
+  background: rgba(255, 174, 87, 0.1);
+  border: 1px solid rgba(255, 174, 87, 0.25);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-variant-numeric: tabular-nums;
+}

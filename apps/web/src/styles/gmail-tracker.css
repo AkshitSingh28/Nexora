@@ -1,0 +1,389 @@
+/*
+  Gmail-tracker showcase styles. Scoped to the /gmail-tracker route by importing
+  this file from that page only. Uses the shared public design tokens
+  (--bg-card, --brand-blue, spacing scale) so it sits inside the dark site theme.
+*/
+
+/* ── Hero flourish: a soft mail-blue glow behind the page intro ── */
+.gt-hero-glow {
+  position: relative;
+}
+.gt-hero-glow::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 380px;
+  background: radial-gradient(600px 300px at 50% 0%, var(--brand-blue-soft) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ── Interactive demo grid ── */
+.gt-demo {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: var(--space-6);
+  align-items: stretch;
+  margin-top: var(--space-8);
+}
+.gt-controls {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+@media (max-width: 820px) {
+  .gt-demo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Left: the mock inbox ── */
+.gt-inbox,
+.gt-track {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.gt-inbox-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-light);
+}
+.gt-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.gt-dot--red { background: #ff5f57; }
+.gt-dot--amber { background: #febc2e; }
+.gt-dot--green { background: #28c840; }
+.gt-inbox-title {
+  margin-left: 6px;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+.gt-lock {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brand-blue);
+  background: var(--brand-blue-soft);
+  border: 1px solid var(--border-strong);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+}
+
+/* The email card. `key={idx}` remounts it, so this entrance fires per email. */
+.gt-mail {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-raise);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  animation: gt-mail-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.gt-mail.is-scanned {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 1px var(--brand-blue-soft), 0 8px 30px -12px var(--brand-blue-glow);
+}
+@keyframes gt-mail-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.gt-avatar {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--text-pure);
+  background: var(--btn-grad);
+}
+.gt-mail-body { min-width: 0; }
+.gt-mail-from {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--text-pure);
+  font-size: var(--fs-body);
+}
+.gt-mail-meta {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+.gt-mail-subject {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+  line-height: 1.45;
+}
+.gt-key {
+  background: var(--brand-blue-soft);
+  color: var(--text-pure);
+  border-radius: 4px;
+  padding: 0 4px;
+  box-decoration-break: clone;
+}
+.gt-mail.is-scanned .gt-key {
+  background: var(--brand-blue);
+  color: var(--text-pure);
+}
+
+/* The scan line sweeps left→right once as we "read" the subject. */
+.gt-scanline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--brand-blue-soft), transparent);
+  transform: translateX(-120%);
+  animation: gt-sweep 1s ease-in-out;
+}
+.gt-mail.is-scanned .gt-scanline { animation: none; opacity: 0; }
+@keyframes gt-sweep {
+  to { transform: translateX(320%); }
+}
+
+.gt-status {
+  font-size: var(--fs-small);
+  min-height: 20px;
+}
+.gt-status-scan { color: var(--text-dim); }
+.gt-status-done { color: var(--text-muted); }
+.gt-status-done strong { color: var(--brand-blue); }
+
+/* ── Right: the application card + pipeline ── */
+.gt-card {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-light);
+}
+.gt-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gt-card-title {
+  font-weight: 700;
+  color: var(--text-pure);
+}
+.gt-card-sub {
+  margin-top: 4px;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.gt-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  background: var(--bg-raise);
+  transition: color var(--dur-fast), background var(--dur-fast), border-color var(--dur-fast);
+}
+.gt-badge--applied,
+.gt-badge--interview { color: var(--brand-blue); border-color: var(--brand-blue); background: var(--brand-blue-soft); }
+.gt-badge--offer { color: #28c840; border-color: #28c840; background: rgba(40, 200, 64, 0.12); }
+
+/* Vertical pipeline with a connecting spine. */
+.gt-pipeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gt-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 4px;
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  transition: color var(--dur-fast);
+}
+.gt-stage-node {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-card);
+  transition: border-color var(--dur-med, 260ms), background var(--dur-med, 260ms);
+}
+/* Spine segment linking each node to the next. */
+.gt-stage:not(:last-child) .gt-stage-node::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 20px;
+  background: var(--border-light);
+}
+.gt-stage.is-muted { opacity: 0.4; }
+.gt-stage.is-done { color: var(--text-muted); }
+.gt-stage.is-done .gt-stage-node {
+  border-color: var(--brand-blue);
+  background: var(--brand-blue);
+}
+.gt-stage.is-done .gt-stage-node::after { background: var(--brand-blue); }
+.gt-stage.is-active { color: var(--text-pure); }
+.gt-stage.is-active .gt-stage-node {
+  border-color: var(--brand-blue);
+  background: var(--brand-blue);
+  box-shadow: 0 0 0 4px var(--brand-blue-soft);
+}
+/* Expanding ring when a stage becomes active on a match. */
+.gt-pulse {
+  position: absolute;
+  left: 7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--brand-blue);
+  transform: translateX(-50%);
+  left: calc(4px + 7px);
+  animation: gt-pulse 900ms ease-out;
+}
+@keyframes gt-pulse {
+  from { opacity: 0.7; transform: translateX(-50%) scale(1); }
+  to { opacity: 0; transform: translateX(-50%) scale(2.6); }
+}
+
+/* Notification toast — slides up on a match, hidden otherwise. */
+.gt-toast {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-pure);
+  background: var(--bg-raise);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px var(--space-3);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur-med, 260ms), transform var(--dur-med, 260ms);
+}
+.gt-toast.is-show { opacity: 1; transform: none; }
+.gt-toast-icon { color: var(--brand-blue); display: inline-flex; }
+
+/* ── Controls ── */
+.gt-dots { display: flex; gap: 8px; }
+.gt-dot-btn {
+  width: 30px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--border-strong);
+  cursor: pointer;
+  padding: 0;
+  transition: background var(--dur-fast), width var(--dur-fast);
+}
+.gt-dot-btn.is-active { background: var(--brand-blue); width: 44px; }
+.gt-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: color var(--dur-fast), border-color var(--dur-fast);
+}
+.gt-replay:hover { color: var(--text-pure); border-color: var(--brand-blue); }
+
+/* ── "How it reads your inbox" three-step rail ── */
+.gt-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+@media (max-width: 820px) {
+  .gt-steps { grid-template-columns: 1fr; }
+}
+.gt-step {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+.gt-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: var(--brand-blue);
+  background: var(--brand-blue-soft);
+  border: 1px solid var(--border-strong);
+  margin-bottom: var(--space-3);
+}
+.gt-step h3 { margin: 0 0 6px; color: var(--text-pure); font-size: var(--fs-h3); }
+.gt-step p { margin: 0; color: var(--text-muted); font-size: var(--fs-body); line-height: 1.5; }
+
+/* ── Privacy / trust chips ── */
+.gt-privacy {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+.gt-privacy-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  display: flex;
+  gap: var(--space-3);
+}
+.gt-privacy-icon {
+  flex: none;
+  color: var(--brand-blue);
+  width: 22px;
+  height: 22px;
+}
+.gt-privacy-card strong { display: block; color: var(--text-pure); font-size: var(--fs-body); margin-bottom: 4px; }
+.gt-privacy-card span { color: var(--text-muted); font-size: var(--fs-small); line-height: 1.45; }
+
+/* Reduced motion: kill entrances/sweeps/pulses; final frame is already set. */
+@media (prefers-reduced-motion: reduce) {
+  .gt-mail,
+  .gt-scanline,
+  .gt-pulse { animation: none; }
+  .gt-toast { transition: none; }
+}

@@ -1,0 +1,49 @@
+Copyright © 2026 Akshit Singh Walia / Provaris.
+All rights reserved.
+
+THIS REPOSITORY IS INTENTIONALLY INCOMPLETE.
+
+It is published for review, evaluation and portfolio purposes only. It is not a
+functioning distribution of Nexora and is not intended to be built, deployed or
+run. Backend services, security rules, deployment configuration and all
+credentials are deliberately withheld. Absence of a file is a deliberate
+editorial decision, not an oversight.
+
+TERMS
+
+No permission is granted to any person to use, copy, modify, merge, publish,
+distribute, sublicense, or sell copies of this software or any portion of it, in
+source or binary form, without the express prior written permission of the
+copyright holder.
+
+Without limiting the above, the following are expressly prohibited:
+
+1. Redistribution of this source code, in whole or in part, in any medium.
+
+2. Creation of derivative works, including ports to other languages, frameworks
+   or platforms, and including partial reuse of individual files, components,
+   modules, data models or interface designs.
+
+3. Commercial use of any kind, including incorporation into any product or
+   service, whether or not that product or service is offered for a fee.
+
+4. Use of this source code, in whole or in part, as training data, fine-tuning
+   data, embedding corpora or retrieval material for machine learning systems,
+   language models or other automated systems, whether by manual collection or
+   by automated crawling.
+
+5. Use of the Nexora name, logo, wordmark, visual identity or associated brand
+   assets for any purpose.
+
+Viewing this repository, and reading its source for the purpose of evaluating
+the author's work, is permitted. Nothing further is.
+
+NO WARRANTY
+
+This software is provided "as is", without warranty of any kind, express or
+implied, including but not limited to the warranties of merchantability, fitness
+for a particular purpose and non-infringement. In no event shall the copyright
+holder be liable for any claim, damages or other liability arising from, out of
+or in connection with this software or its use.
+
+Enquiries regarding licensing or permission: contact the copyright holder.

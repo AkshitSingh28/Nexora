@@ -1,0 +1,181 @@
+/*
+  Shared styles for long-form content pages (about, faq, support, trust,
+  privacy, terms, etc.). These were inline <style> blocks duplicated across the
+  original *.html content pages; extracted here verbatim.
+*/
+.content-wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  padding: 64px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+}
+.content-title {
+  font-size: 40px;
+  font-weight: 800;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.content-body h2 {
+  color: var(--text-pure);
+  margin: 40px 0 16px;
+  font-size: 24px;
+  font-weight: 700;
+}
+.content-body h3 {
+  color: var(--text-pure);
+  margin: 32px 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.content-body p {
+  margin-bottom: 20px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  font-size: 16px;
+}
+.content-body ul {
+  margin-bottom: 24px;
+  padding-left: 24px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+.content-body li {
+  margin-bottom: 8px;
+}
+.faq-item {
+  border-bottom: 1px solid var(--border-light);
+  padding: 24px 0;
+}
+.faq-item:last-child {
+  border-bottom: none;
+}
+.faq-q {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-pure);
+  margin-bottom: 12px;
+}
+.faq-a {
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.acc-search-wrap {
+  margin: 8px 0 24px;
+}
+
+/* Contact page (was inline in contact.html) */
+.contact-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 64px;
+  padding: 64px 40px;
+}
+.contact-info h1 {
+  font-size: clamp(40px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+.contact-info p {
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 48px;
+}
+.info-block {
+  margin-bottom: 32px;
+}
+.info-block h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+.info-block p {
+  font-size: 16px;
+  color: var(--text-pure);
+  margin-bottom: 0;
+  font-weight: 500;
+}
+.discord-card {
+  margin-top: 48px;
+  padding: 32px;
+  background: rgba(30, 93, 250, 0.05);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+.discord-card h3 {
+  color: var(--brand-blue);
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+.contact-form-card {
+  background: var(--bg-card);
+  padding: 48px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+}
+.form-group {
+  margin-bottom: 24px;
+}
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.form-input,
+.form-textarea {
+  width: 100%;
+  background: var(--bg-main);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 16px;
+  color: var(--text-pure);
+  font-size: 15px;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 1px var(--brand-blue);
+}
+.form-textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+.btn-submit {
+  width: 100%;
+  height: 52px;
+  background: var(--text-pure);
+  color: #000000;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  margin-top: 16px;
+}
+.btn-submit:hover {
+  opacity: 0.9;
+}
+@media (max-width: 900px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 40px 20px;
+  }
+  .contact-form-card {
+    padding: 32px 24px;
+  }
+}

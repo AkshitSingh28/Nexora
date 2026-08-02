@@ -1,0 +1,68 @@
+# ─── Secrets — never commit ────────────────────────────────────────────
+*.jks
+*.keystore
+key.properties
+.env
+.env.*
+!.env.example
+google-services.json
+GoogleService-Info.plist
+*serviceAccount*.json
+*.pem
+*.p12
+firebase_options.dart
+
+# ─── Backend & security model — withheld by design ─────────────────────
+**/functions/**
+**/functions-teams/**
+firestore.rules
+firestore.indexes.json
+**/tests/rules/**
+**/scripts/merge-firestore-rules.mjs
+**/scripts/grant-admin.mjs
+
+# ─── Deploy configuration — keeps this repo unbuildable ────────────────
+firebase.json
+.firebaserc
+apphosting.yaml
+firebase.emulators.json
+Dockerfile
+cloudbuild.yaml
+
+# ─── Personal data — never commit ──────────────────────────────────────
+*.xlsx
+*.csv
+**/outreach/**
+
+# ─── Dependencies & build output ───────────────────────────────────────
+node_modules/
+.next/
+out/
+build/
+.dart_tool/
+.firebase/
+ios/Pods/
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+
+# ─── Binaries & bulk ───────────────────────────────────────────────────
+*.aab
+*.apk
+*.zip
+*.mp4
+tools/ffmpeg/
+video_edit/
+landing/
+landing-backup-*/
+**/test/goldens/**
+**/test/failures/**
+
+# ─── Noise ─────────────────────────────────────────────────────────────
+.DS_Store
+*.log
+__pycache__/
+.claude/
+.idea/
+.vscode/
+*.iml
