@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/mark.svg" width="76" height="76" alt="Nexora">
+<img src="docs/nexora-logo.png" width="96" height="96" alt="Nexora">
 
 <h1>Nexora</h1>
 
