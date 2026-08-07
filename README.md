@@ -4,18 +4,6 @@
 
 <h1>Nexora</h1>
 
-**A student-first opportunity network.**
-
-Hackathons, internships, competitions, freelance work, team formation<br>and verifiable builder profiles — in one place.
-
-<br>
-
-[![Web](https://img.shields.io/badge/web-tonexora.com-2B68FF?style=flat-square&labelColor=0B0C10)](https://tonexora.com) [![Teams](https://img.shields.io/badge/teams-teams.tonexora.com-2B68FF?style=flat-square&labelColor=0B0C10)](https://teams.tonexora.com) [![Organisers](https://img.shields.io/badge/organisers-organisers.tonexora.com-2B68FF?style=flat-square&labelColor=0B0C10)](https://organisers.tonexora.com)
-
-![Flutter](https://img.shields.io/badge/Flutter-3.12-45D1FD?style=flat-square&logo=flutter&logoColor=white&labelColor=0B0C10) ![Next.js](https://img.shields.io/badge/Next.js-15%20%2F%2016-FFFFFF?style=flat-square&logo=nextdotjs&logoColor=white&labelColor=0B0C10) ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white&labelColor=0B0C10) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=0B0C10) ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=white&labelColor=0B0C10) ![Licence](https://img.shields.io/badge/licence-all%20rights%20reserved-D14A5A?style=flat-square&labelColor=0B0C10)
-
-<sub>Built and operated by <a href="https://tonexora.com">Provaris</a> · Play Store <code>com.linktechnologies.nexora</code></sub>
-
 </div>
 
 <br>
@@ -68,12 +56,12 @@ a competition, take registrations, manage payments and check-ins, export partici
 
 ## The four surfaces
 
-| Surface | Audience | Stack |
-|:--|:--|:--|
-| **[`apps/app`](apps/app)** | Students · mobile | Flutter 3.12 · Dart · Firebase |
-| **[`apps/web`](apps/web)** | Students · web and public marketing | Next.js 15 · React 19 · TypeScript |
-| **[`apps/teams`](apps/teams)** | Team workspaces and mentors | Next.js 16 · React 19 · TypeScript |
-| **[`apps/organizers`](apps/organizers)** | Event organisers | Next.js 16 · React 19 · TypeScript |
+| Surface | Live at | Audience | Stack |
+|:--|:--|:--|:--|
+| **[`apps/app`](apps/app)** | Play Store · `com.linktechnologies.nexora` | Students · mobile | Flutter 3.12 · Dart · Firebase |
+| **[`apps/web`](apps/web)** | [tonexora.com](https://tonexora.com) | Students · web and public marketing | Next.js 15 · React 19 · TypeScript |
+| **[`apps/teams`](apps/teams)** | [teams.tonexora.com](https://teams.tonexora.com) | Team workspaces and mentors | Next.js 16 · React 19 · TypeScript |
+| **[`apps/organizers`](apps/organizers)** | [organisers.tonexora.com](https://organisers.tonexora.com) | Event organisers | Next.js 16 · React 19 · TypeScript |
 
 All four share a single Firebase project, isolated by collection namespace and by dedicated App
 Hosting backends per vertical.
